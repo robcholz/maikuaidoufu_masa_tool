@@ -104,7 +104,7 @@ public final class Configs implements IConfigHandler
 
         Minecraft mc = Minecraft.getInstance();
 
-        if (mc.screen != null)
+        if (mc.gui.screen() != null)
         {
             return true;
         }
