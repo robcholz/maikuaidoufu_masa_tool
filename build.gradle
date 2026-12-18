@@ -4,11 +4,17 @@ plugins {
 }
 
 repositories {
-	// Add repositories to retrieve artifacts from in here.
-	// You should only use this when depending on other mods because
-	// Loom adds the essential maven repositories to download Minecraft and libraries from automatically.
-	// See https://docs.gradle.org/current/userguide/declaring_repositories.html
-	// for more information about repositories.
+	exclusiveContent {
+		forRepository {
+			maven {
+				name = "Modrinth"
+				url = "https://api.modrinth.com/maven"
+			}
+		}
+		filter {
+			includeGroup "maven.modrinth"
+		}
+	}
 }
 
 loom {
@@ -30,10 +36,10 @@ dependencies {
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
-	clientCompileOnly files("libs/malilib-fabric-26.1.2-0.28.12.jar")
-	clientCompileOnly files("libs/litematica-fabric-26.1.2-0.27.14.jar")
-	clientRuntimeOnly files("libs/malilib-fabric-26.1.2-0.28.12.jar")
-	clientRuntimeOnly files("libs/litematica-fabric-26.1.2-0.27.14.jar")
+	clientCompileOnly "maven.modrinth:malilib:${project.malilib_version}"
+	clientCompileOnly "maven.modrinth:litematica:${project.litematica_version}"
+	clientRuntimeOnly "maven.modrinth:malilib:${project.malilib_version}"
+	clientRuntimeOnly "maven.modrinth:litematica:${project.litematica_version}"
 
 	testImplementation platform("org.junit:junit-bom:5.11.4")
 	testImplementation "org.junit.jupiter:junit-jupiter"

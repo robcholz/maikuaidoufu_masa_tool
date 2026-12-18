@@ -4,11 +4,11 @@ import cn.maikuaidoufu.MasaToolMod;
 import cn.maikuaidoufu.region.Box;
 import cn.maikuaidoufu.region.RegionEntry;
 import cn.maikuaidoufu.region.RegionGroup;
-import com.mojang.blaze3d.buffers.GpuBufferSlice;
-import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.MeshData;
+import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import fi.dy.masa.malilib.interfaces.IRenderer;
 import fi.dy.masa.malilib.render.MaLiLibPipelines;
 import fi.dy.masa.malilib.render.RenderContext;
@@ -22,7 +22,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import org.joml.Matrix4fc;
 import org.joml.Vector4f;
 
 public final class RegionHighlightRenderer implements IRenderer
@@ -31,7 +30,7 @@ public final class RegionHighlightRenderer implements IRenderer
     private static boolean loggedError;
 
     @Override
-    public void onRenderWorldLast(RenderTarget target, Matrix4fc matrix, CameraRenderState cameraState,
+    public void onRenderWorldLast(RenderTarget target, CameraRenderState cameraState,
                                   Frustum frustum, RenderBuffers buffers, GpuBufferSlice bufferSlice,
                                   Vector4f fogColor, ProfilerFiller profiler)
     {
@@ -61,7 +60,7 @@ public final class RegionHighlightRenderer implements IRenderer
             // One context and one draw call for every visible outline of this
             // frame. Previously each box allocated its own context and draw.
             try (RenderContext ctx = new RenderContext(
-                () -> "maikuaidoufu_masa_tool/region_outlines", pipeline))
+                () -> "maikuaidoufu_masa_tool/region_outlines", pipeline, 0))
             {
                 BufferBuilder builder = ctx.getBuilder();
                 boolean any = appendVisibleOutlines(builder, frustum, dimension, RenderUtils.camPos());
